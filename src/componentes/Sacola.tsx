@@ -5,6 +5,9 @@ import { useSacola } from '../sacola/SacolaContext'
 import Folha from './Folha'
 import './Sacola.css'
 
+const TEXTO_BOTAO =
+  'A entrega é combinada com carinho! Você pode solicitar um Uber/99 para retirar seu pedido ou combinar a retirada diretamente conosco pelo WhatsApp.'
+
 type Props = { aberta: boolean; onFechar: () => void }
 
 export default function Sacola({ aberta, onFechar }: Props) {
@@ -72,13 +75,14 @@ export default function Sacola({ aberta, onFechar }: Props) {
       <button
         type="button"
         className="botao-verde"
+        aria-label={`Continuar para o pagamento. ${TEXTO_BOTAO}`}
         onClick={() =>
           setMensagem(
             itens.length ? 'Demonstração: o pagamento será construído na etapa 4.' : 'Adicione uma peça antes de continuar.',
           )
         }
       >
-        Continuar para o pagamento
+        {TEXTO_BOTAO}
       </button>
       <p className="sacola__mensagem" role="status">
         {mensagem}
