@@ -4,6 +4,7 @@
 
 .trilho {
   position: relative;
+  isolation: isolate; /* os cartões não passam por cima da cortina nem das janelas */
   height: calc(var(--bc-ch) + 168px);
   overflow: hidden;
   touch-action: pan-y;

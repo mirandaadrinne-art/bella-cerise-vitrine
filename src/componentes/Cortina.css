@@ -1,59 +1,84 @@
+/* Uma peça de seda que sobe de baixo para cima. O logo fica parado e some depois. */
 .cortina {
   position: fixed;
   inset: 0;
   z-index: 50;
-  display: flex;
   overflow: hidden;
 }
 
-.cortina::before {
-  content: '';
+.cortina__seda {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: 6px;
-  background: var(--bc-ouro);
-  z-index: 2;
-}
-
-.cortina i {
-  display: block;
-  flex: 1;
-  height: 100%;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    var(--bc-cortina-1) 0%,
+    var(--bc-cortina-2) 22%,
+    var(--bc-cortina-3) 38%,
+    var(--bc-cortina-2) 52%,
+    var(--bc-cortina-1) 66%,
+    var(--bc-cortina-3) 82%,
+    var(--bc-cortina-1) 100%
+  );
+  border-bottom: 6px solid var(--bc-ouro);
+  box-shadow: 0 24px 60px rgba(120, 40, 60, 0.3);
   transition: transform 1.9s cubic-bezier(0.76, 0, 0.24, 1);
   will-change: transform;
 }
 
-.cortina i:first-child {
-  background: linear-gradient(100deg, var(--bc-cortina-1) 0%, var(--bc-cortina-2) 45%, var(--bc-cortina-3) 70%, var(--bc-cortina-1) 100%);
-  box-shadow: 20px 0 60px rgba(120, 40, 60, 0.3);
+.cortina__logo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--bc-couro-botao);
+  pointer-events: none;
+  transition: opacity 1.2s ease 1.2s;
 }
 
-.cortina i:last-of-type {
-  background: linear-gradient(80deg, var(--bc-cortina-1) 0%, var(--bc-cortina-3) 30%, var(--bc-cortina-2) 55%, var(--bc-cortina-1) 100%);
-  box-shadow: -20px 0 60px rgba(120, 40, 60, 0.3);
+.cortina__monograma {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 1.5px solid var(--bc-ouro);
+  border-radius: 50%;
+  background: rgba(255, 251, 245, 0.35);
+  font-family: var(--bc-fonte-titulo);
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: 0.04em;
 }
 
 .cortina h2 {
-  position: absolute;
-  inset: 44% 0 auto 0;
   margin: 0;
-  text-align: center;
   font-family: var(--bc-fonte-titulo);
   font-weight: 600;
   font-size: 40px;
   letter-spacing: 0.08em;
-  color: var(--bc-couro-botao);
-  transition: opacity 0.8s;
+  line-height: 1;
 }
 
-.cortina--aberta i:first-child {
-  transform: translateX(-102%);
+.cortina__fio {
+  width: 56px;
+  height: 1.5px;
+  background: var(--bc-ouro);
 }
 
-.cortina--aberta i:last-of-type {
-  transform: translateX(102%);
+.cortina p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  opacity: 0.8;
 }
 
-.cortina--aberta h2 {
+.cortina--aberta .cortina__seda {
+  transform: translateY(-104%);
+}
+
+.cortina--aberta .cortina__logo {
   opacity: 0;
 }
