@@ -1,0 +1,59 @@
+.folha {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 82dvh;
+  padding: 0;
+  border: 1px solid var(--bc-ouro);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--bc-fundo);
+  color: var(--bc-texto);
+  overflow: auto;
+}
+
+.folha[open] {
+  animation: subir 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.folha::backdrop {
+  background: rgba(40, 25, 15, 0.45);
+}
+
+.folha__conteudo {
+  position: relative;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.folha__titulo {
+  margin: 0;
+  font-family: var(--bc-fonte-titulo);
+  font-weight: 600;
+  font-size: 30px;
+}
+
+.folha__fechar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--bc-ouro);
+  background: var(--bc-superficie);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folha[open] {
+    animation: none;
+  }
+}
