@@ -1,3 +1,10 @@
+import Cortina from './componentes/Cortina'
+
 export default function App() {
-  return <main />
+  return (
+    <>
+      <Cortina />
+      <main />
+    </>
+  )
 }
