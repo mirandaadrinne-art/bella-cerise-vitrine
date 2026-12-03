@@ -1,0 +1,86 @@
+.barra {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 10;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px 10px 12px;
+  border-radius: 32px;
+  background: var(--bc-vidro);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--bc-ouro);
+  box-shadow: 0 12px 40px var(--bc-sombra), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.barra__abrir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.barra__icone {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bc-texto);
+}
+
+.barra__icone svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--bc-fundo);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.barra__numero {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--bc-acento);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.barra b {
+  display: block;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.barra__texto {
+  font-size: 13px;
+  color: var(--bc-texto-suave);
+}
+
+.barra__total {
+  font-family: var(--bc-fonte-titulo);
+  font-weight: 600;
+  font-size: 22px;
+}
