@@ -1,0 +1,15 @@
+/* Paleta aprovada: rosé alvorada com fundo gelo, couro e ouro de veludo.
+   Ouro só em filetes e bordas, nunca em texto. */
+:root {
+  --bc-gelo: #eef4f6;
+  --bc-rose: #f2b8c0;
+  --bc-cereja: #b5163c;
+  --bc-couro: #3a2418;
+  --bc-couro-suave: #6b3f3a;
+  --bc-ouro: #b8924f;
+  --bc-champanhe: #ebd3a0;
+  --bc-branco: #ffffff;
+
+  --bc-fonte-titulo: 'Cormorant Garamond', Georgia, serif;
+  --bc-fonte-texto: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
