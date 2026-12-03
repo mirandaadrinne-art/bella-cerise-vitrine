@@ -1,15 +1,30 @@
-/* Paleta aprovada: rosé alvorada com fundo gelo, couro e ouro de veludo.
-   Ouro só em filetes e bordas, nunca em texto. */
+/* Paleta Champanhe (aprovada). Ouro só em filetes e bordas, nunca em texto. */
 :root {
-  --bc-gelo: #eef4f6;
-  --bc-rose: #f2b8c0;
-  --bc-cereja: #b5163c;
-  --bc-couro: #3a2418;
-  --bc-couro-suave: #6b3f3a;
+  --bc-fundo: #f6efe6;
+  --bc-halo: rgba(235, 211, 160, 0.9);
+  --bc-superficie: #fffbf5;
+  --bc-texto: #3b2a1e;
+  --bc-texto-suave: #7a5a44;
+  --bc-acento: #8c3b2a;
   --bc-ouro: #b8924f;
-  --bc-champanhe: #ebd3a0;
-  --bc-branco: #ffffff;
+  --bc-cortina-1: #d9b98b;
+  --bc-cortina-2: #ebd3a0;
+  --bc-cortina-3: #f6e8c8;
+  --bc-ponto: #cdb79a;
+  --bc-sombra: rgba(110, 80, 40, 0.25);
+  --bc-vidro: rgba(255, 251, 245, 0.55);
+  --bc-faixa: #efe5d6;
+  --bc-couro-botao: #3a2418;
 
   --bc-fonte-titulo: 'Cormorant Garamond', Georgia, serif;
   --bc-fonte-texto: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --bc-cw: min(64vw, 300px);
+  --bc-ch: calc(var(--bc-cw) * 1.34);
+}
+
+@media (min-width: 760px) {
+  :root {
+    --bc-cw: 340px;
+  }
 }
