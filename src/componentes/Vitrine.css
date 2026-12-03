@@ -4,7 +4,7 @@
 
 .trilho {
   position: relative;
-  height: calc(var(--bc-ch) + 128px);
+  height: calc(var(--bc-ch) + 168px);
   overflow: hidden;
   touch-action: pan-y;
   cursor: grab;
