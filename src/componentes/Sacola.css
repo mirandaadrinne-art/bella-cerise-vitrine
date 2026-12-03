@@ -1,0 +1,146 @@
+.sacola__vazia {
+  padding: 28px 0;
+  text-align: center;
+  color: var(--bc-texto-suave);
+  font-size: 14px;
+}
+
+.sacola__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sacola__item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(184, 146, 79, 0.35);
+}
+
+.sacola__item img {
+  width: 64px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--bc-ouro);
+}
+
+.sacola__item b {
+  display: block;
+  font-family: var(--bc-fonte-titulo);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sacola__item small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--bc-texto-suave);
+}
+
+.sacola__qtd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sacola__qtd button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--bc-ouro);
+  background: var(--bc-superficie);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.sacola__qtd .sacola__remover {
+  width: auto;
+  margin-left: auto;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  text-decoration: underline;
+  color: var(--bc-texto-suave);
+  padding: 0 8px;
+}
+
+.sacola__total {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 0 6px;
+  font-weight: 500;
+}
+
+.sacola__aviso {
+  margin: 6px 0 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--bc-texto-suave);
+}
+
+.sacola__mensagem {
+  min-height: 18px;
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--bc-acento);
+}
+
+/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/new-mole-80 */
+/* MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
+.botao-verde {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 150px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: 40px;
+  border: none;
+  color: var(--bc-couro-botao);
+  background: linear-gradient(to right, #44ea76, #39fad7);
+  letter-spacing: 1px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-duration: 0.3s;
+}
+
+.botao-verde::before {
+  content: '';
+  position: absolute;
+  width: 80%;
+  height: 30%;
+  bottom: -3px;
+  background: linear-gradient(to right, #44ea76, #39fad7);
+  filter: blur(10px);
+  z-index: -1;
+  transition-duration: 0.3s;
+}
+
+.botao-verde:hover {
+  transform: scale(0.95);
+}
+
+.botao-verde:hover::before {
+  bottom: -1px;
+  filter: blur(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao-verde,
+  .botao-verde::before {
+    transition: none;
+  }
+}

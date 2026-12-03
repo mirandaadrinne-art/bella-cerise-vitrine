@@ -1,0 +1,59 @@
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  overflow: hidden;
+}
+
+.cortina::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--bc-ouro);
+  z-index: 2;
+}
+
+.cortina i {
+  display: block;
+  flex: 1;
+  height: 100%;
+  transition: transform 1.9s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+.cortina i:first-child {
+  background: linear-gradient(100deg, var(--bc-cortina-1) 0%, var(--bc-cortina-2) 45%, var(--bc-cortina-3) 70%, var(--bc-cortina-1) 100%);
+  box-shadow: 20px 0 60px rgba(120, 40, 60, 0.3);
+}
+
+.cortina i:last-of-type {
+  background: linear-gradient(80deg, var(--bc-cortina-1) 0%, var(--bc-cortina-3) 30%, var(--bc-cortina-2) 55%, var(--bc-cortina-1) 100%);
+  box-shadow: -20px 0 60px rgba(120, 40, 60, 0.3);
+}
+
+.cortina h2 {
+  position: absolute;
+  inset: 44% 0 auto 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--bc-fonte-titulo);
+  font-weight: 600;
+  font-size: 40px;
+  letter-spacing: 0.08em;
+  color: var(--bc-couro-botao);
+  transition: opacity 0.8s;
+}
+
+.cortina--aberta i:first-child {
+  transform: translateX(-102%);
+}
+
+.cortina--aberta i:last-of-type {
+  transform: translateX(102%);
+}
+
+.cortina--aberta h2 {
+  opacity: 0;
+}

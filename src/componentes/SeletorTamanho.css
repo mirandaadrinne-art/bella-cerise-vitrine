@@ -1,0 +1,53 @@
+.tamanhos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px 0;
+}
+
+.tamanhos button {
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 24px;
+  border: 1.5px solid var(--bc-ouro);
+  background: var(--bc-superficie);
+  color: var(--bc-texto);
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tamanhos button[aria-checked='true'] {
+  background: var(--bc-texto);
+  color: var(--bc-fundo);
+  border-color: var(--bc-texto);
+}
+
+.tamanhos--aviso {
+  animation: tremer 0.5s;
+}
+
+@keyframes tremer {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tamanhos button {
+    transition: none;
+  }
+  .tamanhos--aviso {
+    animation: none;
+  }
+}
