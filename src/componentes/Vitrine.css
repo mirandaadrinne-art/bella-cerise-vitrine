@@ -1,0 +1,145 @@
+.vitrine__rotulo {
+  margin-top: 22px;
+}
+
+.trilho {
+  position: relative;
+  height: calc(var(--bc-ch) + 128px);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  outline-offset: -4px;
+}
+
+.trilho--arrastando {
+  cursor: grabbing;
+}
+
+.encaixe {
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  width: var(--bc-cw);
+  height: var(--bc-ch);
+  margin-left: calc(var(--bc-cw) / -2);
+}
+
+.cartao {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bc-superficie);
+  border: 1px solid var(--bc-ouro);
+  box-shadow: 0 34px 50px var(--bc-sombra);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cartao img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.vitrine__info {
+  position: relative;
+  text-align: center;
+  padding: 4px 24px 0;
+  min-height: 104px;
+}
+
+.vitrine__nome {
+  margin: 0;
+  font-family: var(--bc-fonte-titulo);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.vitrine__preco {
+  margin: 6px 0 0;
+  font-size: 18px;
+  color: var(--bc-acento);
+}
+
+.pontos {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 0 0;
+}
+
+.pontos button {
+  position: relative;
+  border: 0;
+  padding: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bc-ponto);
+  cursor: pointer;
+  transition: width 0.25s, background 0.25s;
+}
+
+.pontos button::after {
+  content: '';
+  position: absolute;
+  inset: -14px -4px;
+}
+
+.pontos button[aria-current='true'] {
+  width: 22px;
+  background: var(--bc-acento);
+}
+
+.vitrine__dica {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--bc-texto-suave);
+  margin: 8px 0 0;
+  min-height: 18px;
+}
+
+.vitrine__dica--erro {
+  color: var(--bc-acento);
+  font-weight: 500;
+}
+
+.vitrine__acao {
+  text-align: center;
+  padding-top: 6px;
+}
+
+.botao-adicionar {
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 30px;
+  border: 1.5px solid var(--bc-texto);
+  background: var(--bc-texto);
+  color: var(--bc-fundo);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+}
+
+.botao-adicionar--apagado {
+  background: transparent;
+  color: var(--bc-texto);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pontos button,
+  .botao-adicionar {
+    transition: none;
+  }
+}
